@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --lcars-steel: #8cb4dc;
+  --lcars-frost: #c6dff6;
+  --lcars-ice: #7dd3fc;
+  --lcars-slate: #64748b;
+  --lcars-signal: #e2e8f0;
+  --lcars-alert: #e06c75;
+  --space-bg: #02060d;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--space-bg);
+    color: #dbe7f3;
+    font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-lcars {
+  font-family: 'Antonio', 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+}
+
+.font-tech {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes holo-sweep {
+  0% {
+    background-position: 0% -120%;
+  }
+  100% {
+    background-position: 0% 220%;
+  }
+}
+
+/* Cold precision optical holographic glass panel */
+.holo-panel {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(7, 16, 30, 0.72) 0%,
+    rgba(4, 10, 20, 0.56) 60%,
+    rgba(9, 20, 36, 0.66) 100%
+  );
+  border: 1px solid rgba(130, 174, 218, 0.24);
+  backdrop-filter: blur(12px) saturate(115%);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(196, 224, 250, 0.14);
+}
+
+.holo-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(165, 208, 246, 0.028) 0px,
+      rgba(165, 208, 246, 0.028) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(147, 197, 253, 0.045) 50%,
+      transparent 100%
+    );
+  background-size: 100% 3px, 100% 45%;
+  background-repeat: repeat, no-repeat;
+  animation: holo-sweep 9s linear infinite;
+}
+
+/* High-priority cold titanium-steel accent panel (replaces warm orange) */
+.holo-panel-amber {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(13, 27, 48, 0.78) 0%,
+    rgba(6, 14, 28, 0.64) 60%,
+    rgba(16, 33, 56, 0.72) 100%
+  );
+  border: 1px solid rgba(147, 197, 253, 0.42);
+  backdrop-filter: blur(12px) saturate(120%);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(219, 234, 254, 0.22);
+}
+
+.holo-panel-amber::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(186, 218, 248, 0.025) 0px,
+    rgba(186, 218, 248, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Zero-blur, zero-animation HUD panels for high-FPS WebGL overlays (Firefox WebRender friendly) */
+.fps-hud-panel {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(6, 14, 28, 0.9) 0%,
+    rgba(4, 10, 20, 0.86) 100%
+  );
+  border: 1px solid rgba(130, 174, 218, 0.3);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(196, 224, 250, 0.14);
+}
+
+.fps-hud-panel-amber {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(13, 27, 48, 0.92) 0%,
+    rgba(6, 14, 28, 0.88) 100%
+  );
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(219, 234, 254, 0.2);
+}
+
+/* Restrained precision optical text glow (no toy neon bloom) */
+.holo-glow-cyan {
+  text-shadow: 0 0 8px rgba(147, 197, 253, 0.28);
+}
+
+.holo-glow-amber {
+  text-shadow: 0 0 8px rgba(186, 214, 242, 0.22);
+}
+
+/* Subtle tactical scanlines overlay for full pages */
+.lcars-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(147, 197, 253, 0.022) 0px,
+    rgba(147, 197, 253, 0.022) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Cold precision targeting reticle card */
+.lcars-reticle-card {
+  position: relative;
+  border-radius: 2px 12px 2px 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(6, 15, 28, 0.82) 0%,
+    rgba(3, 9, 18, 0.72) 100%
+  );
+  border: 1px solid rgba(147, 197, 253, 0.48);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(219, 234, 254, 0.18);
+}
+
+.lcars-reticle-card::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 4px 14px 4px 14px;
+  pointer-events: none;
+}
+
+/* Custom sleek cold scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(4, 10, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(130, 174, 218, 0.32);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 197, 253, 0.6);
+}
