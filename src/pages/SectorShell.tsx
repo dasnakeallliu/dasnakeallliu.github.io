@@ -20,7 +20,7 @@ export function SectorShell({
   children,
 }: SectorShellProps) {
   return (
-    <div className="relative min-h-screen w-full overflow-y-auto bg-[#030712] text-slate-100 lcars-scanlines">
+    <div className="relative h-dvh w-full overflow-y-auto [scrollbar-width:thin] bg-[#030712] text-slate-100 lcars-scanlines">
       {/* Subtle sector radial glow */}
       <div
         className="pointer-events-none fixed inset-0 opacity-25"
