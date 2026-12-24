@@ -26,7 +26,7 @@ export function SunAboutPage({
           SOL-00 // PERSONNEL DOSSIER
         </div>
         <h2 className="font-lcars text-3xl sm:text-4xl tracking-[0.14em] text-white mt-4">
-          ABOUT ME — LAW MAO MAO / dansnakeallliu
+          ABOUT ME — LAW MAO MAO / dasnakeallliu
         </h2>
         <p className="max-w-lg mx-auto mt-3 font-mono text-xs sm:text-sm text-slate-400 leading-relaxed">
           Fullstack developer, creator of JEA (Just Enough Agents) and this site.
