@@ -81,18 +81,18 @@ export function LcarsHud({
       </div>
 
       {/* TOP HOLOGRAPHIC LCARS HEADER */}
-      <header className="relative z-10 flex items-start gap-2 sm:gap-3">
+      <header className="relative z-10 flex flex-wrap items-start gap-2 sm:flex-nowrap sm:gap-3">
         {/* Cold brushed-steel LCARS curved elbow */}
-        <div className="pointer-events-auto flex items-stretch shrink-0">
-          <div className="w-3.5 sm:w-5 bg-gradient-to-b from-slate-200/85 via-sky-300/60 to-slate-500/35 rounded-tl-[22px] rounded-bl-sm shadow-[0_0_12px_rgba(147,197,253,0.22)]" />
-          <div className="holo-panel-amber flex flex-col justify-between px-3.5 py-1.5 rounded-tr-xl rounded-br-sm border-l-0">
+        <div className="pointer-events-auto flex min-w-0 max-w-full items-stretch sm:shrink-0">
+          <div className="w-3 sm:w-5 shrink-0 bg-gradient-to-b from-slate-200/85 via-sky-300/60 to-slate-500/35 rounded-tl-[22px] rounded-bl-sm shadow-[0_0_12px_rgba(147,197,253,0.22)]" />
+          <div className="holo-panel-amber flex min-w-0 flex-col justify-between px-2.5 sm:px-3.5 py-1.5 rounded-tr-xl rounded-br-sm border-l-0">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] tracking-[0.22em] text-sky-200/85">
+              <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] text-sky-200/85 truncate">
                 {SITE_CONFIG.registry}
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-300/90 animate-pulse" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300/90 animate-pulse" />
             </div>
-            <h1 className="font-lcars text-lg sm:text-2xl tracking-[0.14em] text-slate-50 holo-glow-cyan leading-none mt-0.5">
+            <h1 className="font-lcars text-sm sm:text-2xl tracking-[0.12em] sm:tracking-[0.14em] text-slate-50 holo-glow-cyan leading-tight sm:leading-none mt-0.5 truncate">
               {SITE_CONFIG.title}
             </h1>
           </div>
@@ -168,10 +168,10 @@ export function LcarsHud({
       {/* MIDDLE ROW: FLOATING 3D-TILTED HOLOGRAPHIC SECTOR RAIL */}
       <div className="relative z-10 flex-1 flex items-center my-2 min-h-0">
         <aside
-          className={`pointer-events-auto flex flex-col gap-1.5 w-56 max-h-full overflow-y-auto pr-1 transition-all duration-300 lg:[transform:perspective(1100px)_rotateY(7deg)] lg:origin-left ${
+          className={`flex flex-col gap-1.5 w-56 max-h-full overflow-y-auto overscroll-contain pr-1 transition-all duration-300 lg:[transform:perspective(1100px)_rotateY(7deg)] lg:origin-left ${
             navOpen
-              ? 'translate-x-0 holo-panel p-2.5 rounded-xl lg:bg-none lg:border-0 lg:shadow-none lg:p-0'
-              : '-translate-x-[125%] lg:translate-x-0'
+              ? 'pointer-events-auto translate-x-0 holo-panel p-2.5 rounded-xl lg:bg-none lg:border-0 lg:shadow-none lg:p-0'
+              : 'pointer-events-none -translate-x-[125%] lg:pointer-events-auto lg:translate-x-0'
           }`}
         >
           <div className="holo-panel flex items-center justify-between px-2.5 py-1 border-l-2 border-l-sky-300/75 rounded-r-md">
@@ -315,9 +315,16 @@ export function LcarsHud({
               </span>
             </div>
           ) : (
-            <div className="font-mono text-[11px] text-slate-300/85">
-              <span className="text-sky-200">CLICK ANY PLANET</span> TO WARP ·{' '}
-              <span className="text-slate-100">CLICK ASTEROIDS</span> TO SCAN / ENGAGE
+            <div className="font-mono text-[10px] sm:text-[11px] text-slate-300/85">
+              <span className="hidden sm:inline">
+                <span className="text-sky-200">CLICK ANY PLANET</span> TO WARP ·{' '}
+                <span className="text-slate-100">CLICK ASTEROIDS</span> TO SCAN / ENGAGE
+              </span>
+              <span className="sm:hidden">
+                <span className="text-sky-200">DRAG</span> ORBIT ·{' '}
+                <span className="text-sky-200">PINCH</span> ZOOM ·{' '}
+                <span className="text-slate-100">TAP</span> PLANET
+              </span>
             </div>
           )}
         </div>

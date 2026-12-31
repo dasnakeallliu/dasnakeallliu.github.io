@@ -375,7 +375,7 @@ export default function App() {
 
   // Render 3D Heliocentric Solar System + Starfleet LCARS HUD
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#030712]">
+    <div className="relative h-dvh w-screen overflow-hidden overscroll-none select-none touch-none bg-[#02060d]">
       <Suspense fallback={<HolodeckLoadingScreen label="INITIALIZING 3D HOLODECK..." />}>
         <LazySolarSystemScene
           isPlaying={isPlaying}

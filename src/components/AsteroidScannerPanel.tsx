@@ -24,7 +24,7 @@ export function AsteroidScannerPanel({
   ];
 
   return (
-    <div className="holo-panel-amber pointer-events-auto fixed right-3 sm:right-5 top-20 z-20 w-[300px] sm:w-[330px] rounded-tr-2xl rounded-bl-2xl rounded-tl-sm rounded-br-sm overflow-hidden lg:[transform:perspective(1100px)_rotateY(-7deg)] lg:origin-right">
+    <div className="holo-panel-amber pointer-events-auto fixed right-3 sm:right-5 top-20 z-20 w-[calc(100vw-1.5rem)] max-w-[330px] rounded-tr-2xl rounded-bl-2xl rounded-tl-sm rounded-br-sm overflow-hidden lg:[transform:perspective(1100px)_rotateY(-7deg)] lg:origin-right">
       {/* Holographic Top Emitter Strip */}
       <div className="flex items-center justify-between bg-sky-400/12 border-b border-sky-300/30 text-slate-100 px-3 py-1.5">
         <div className="flex items-center gap-1.5 font-lcars text-sm tracking-[0.16em] font-bold">

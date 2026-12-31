@@ -590,9 +590,15 @@ function SolarSystemContent(props: SolarSystemSceneProps) {
         enabled={!isDiving}
         enablePan={false}
         enableDamping
-        dampingFactor={0.06}
+        dampingFactor={0.07}
+        rotateSpeed={0.85}
+        zoomSpeed={0.9}
+        touches={{
+          ONE: THREE.TOUCH.ROTATE,
+          TWO: THREE.TOUCH.DOLLY_ROTATE,
+        }}
         minDistance={6.5}
-        maxDistance={78}
+        maxDistance={85}
         maxPolarAngle={Math.PI * 0.48}
         minPolarAngle={0.18}
         onStart={() => {
@@ -605,24 +611,43 @@ function SolarSystemContent(props: SolarSystemSceneProps) {
 
 export function SolarSystemScene(props: SolarSystemSceneProps) {
   const [bgResetSignal, setBgResetSignal] = useState(0);
-  const pointerDownRef = useRef<{ x: number; y: number } | null>(null);
+  const pointerDownRef = useRef<{ x: number; y: number; time: number } | null>(null);
+  const activePointersRef = useRef<Set<number>>(new Set());
+  const hadMultiTouchRef = useRef(false);
 
   return (
     <div
-      className="fixed inset-0 z-0"
+      className="fixed inset-0 z-0 touch-none select-none overscroll-none"
+      style={{ touchAction: 'none' }}
       onPointerDown={(e) => {
-        pointerDownRef.current = { x: e.clientX, y: e.clientY };
+        activePointersRef.current.add(e.pointerId);
+        if (activePointersRef.current.size > 1) {
+          hadMultiTouchRef.current = true;
+        } else {
+          hadMultiTouchRef.current = false;
+          pointerDownRef.current = { x: e.clientX, y: e.clientY, time: performance.now() };
+        }
+      }}
+      onPointerUp={(e) => {
+        activePointersRef.current.delete(e.pointerId);
+      }}
+      onPointerCancel={(e) => {
+        activePointersRef.current.delete(e.pointerId);
+        hadMultiTouchRef.current = true;
       }}
     >
       <Canvas
+        style={{ touchAction: 'none' }}
         camera={{ position: [0, 19, 34], fov: 45, near: 0.1, far: 650 }}
-        dpr={[1, 2]}
+        dpr={[1, 1.75]}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         onPointerMissed={(e) => {
           props.onSelectAsteroid(null);
+          if (hadMultiTouchRef.current || activePointersRef.current.size > 0) return;
           const down = pointerDownRef.current;
-          const moved = down ? Math.hypot(e.clientX - down.x, e.clientY - down.y) : 0;
-          if (!props.divingPlanetId && moved < 6) {
+          const moved = down ? Math.hypot(e.clientX - down.x, e.clientY - down.y) : 999;
+          const elapsed = down ? performance.now() - down.time : 999;
+          if (!props.divingPlanetId && moved < 8 && elapsed < 320) {
             setBgResetSignal((n) => n + 1);
           }
         }}

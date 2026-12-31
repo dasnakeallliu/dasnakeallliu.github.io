@@ -20,7 +20,7 @@ export function SectorShell({
   children,
 }: SectorShellProps) {
   return (
-    <div className="relative h-dvh w-full overflow-y-auto [scrollbar-width:thin] bg-[#030712] text-slate-100 lcars-scanlines">
+    <div className="relative h-dvh w-full overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin] bg-[#02060d] text-slate-100 lcars-scanlines">
       {/* Subtle sector radial glow */}
       <div
         className="pointer-events-none fixed inset-0 opacity-25"
@@ -29,7 +29,7 @@ export function SectorShell({
         }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 sm:pt-8 sm:pb-16">
         {/* Holographic LCARS Top Navigation Elbow */}
         <header className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-700/60">
           <div className="flex items-stretch">
